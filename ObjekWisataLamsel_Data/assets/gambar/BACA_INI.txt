@@ -1,0 +1,13 @@
+FOLDER INI UNTUK FOTO OBJEK WISATA
+====================================
+
+Letakkan foto-foto objek wisata di folder ini.
+Nama file harus sesuai dengan field "gambar" di data.js
+
+Contoh nama file:
+- Gunung_Rajabasa.jpg
+- Pantai_Minang_Rua.jpg
+- dst.
+
+Format yang didukung: .jpg, .jpeg, .png, .webp
+Ukuran yang disarankan: 800x600px atau lebih besar

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profil — WebGIS Wisata Alam Lampung Selatan</title>
+  <link rel="stylesheet" href="../../assets/css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    body { background: linear-gradient(135deg, var(--ocean-deep) 0%, #0d3b5e 60%, #1a5f8a 100%); min-height:100vh; }
+
+    .bio-page {
+      min-height: 100vh;
+      padding: 100px 2rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bio-wrapper {
+      max-width: 900px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* ===== PROFILE CARD ===== */
+    .profile-card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      animation: fadeUp 0.8s ease both;
+    }
+    .profile-photo-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+    .profile-photo {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--ocean-light);
+      box-shadow: 0 0 0 8px rgba(91,196,245,0.15);
+      display: block;
+    }
+    .profile-badge {
+      position: absolute;
+      bottom: 8px; right: 8px;
+      background: var(--ocean-bright);
+      color: var(--white);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      border: 3px solid var(--white);
+    }
+    .profile-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .profile-role {
+      color: var(--ocean-light);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      text-align: left;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+    }
+    .info-row i {
+      color: var(--ocean-light);
+      width: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .info-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ocean-light);
+      margin-bottom: 0.1rem;
+    }
+    .info-value {
+      font-size: 0.9rem;
+      color: var(--white);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* ===== UNILA CARD ===== */
+    .unila-card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      animation: fadeUp 0.8s 0.2s ease both;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .unila-logo-wrap {
+      text-align: center;
+    }
+    .unila-logo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      padding: 0.5rem;
+    }
+    .unila-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--white);
+      text-align: center;
+      margin-top: 0.8rem;
+    }
+    .unila-sub {
+      color: var(--ocean-light);
+      font-size: 0.82rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .about-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--ocean-light);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .about-section p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tech-tag {
+      background: rgba(30,144,212,0.25);
+      border: 1px solid rgba(91,196,245,0.3);
+      color: var(--ocean-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+    }
+
+    /* ===== BACK BUTTON ===== */
+    .back-fab {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: linear-gradient(135deg, var(--ocean-bright), var(--accent-teal));
+      color: var(--white);
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(30,144,212,0.45);
+      transition: all 0.3s;
+    }
+    .back-fab:hover { transform: translateY(-3px) scale(1.08); }
+
+    @media(max-width:768px){
+      .bio-wrapper { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-map-marked-alt"></i>
+        <span>WisataLamsel</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="../../index.html"><i class="fas fa-home"></i> Beranda</a></li>
+        <li><a href="webgis.html"><i class="fas fa-map"></i> Peta GIS</a></li>
+        <li><a href="biodata.html" class="active"><i class="fas fa-user"></i> Profil</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="bio-page">
+    <div class="bio-wrapper">
+
+      <!-- PROFILE CARD -->
+      <div class="profile-card">
+        <div class="profile-photo-wrap">
+          <img
+            src="../../assets/img/FOTO_PROFIL.jpg"
+            alt="Foto Profil Hawwa Zikriana Meisy"
+            class="profile-photo"
+            onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'160\' height=\'160\'><rect fill=\'%231a5f8a\' width=\'160\' height=\'160\' rx=\'80\'/><text y=\'50%\' x=\'50%\' text-anchor=\'middle\' dominant-baseline=\'middle\' font-size=\'60\'>👩</text></svg>'"
+          />
+          <div class="profile-badge"><i class="fas fa-graduation-cap"></i></div>
+        </div>
+        <div class="profile-name">Hawwa Zikriana Meisy</div>
+        <div class="profile-role">Mahasiswa Pendidikan Geografi</div>
+
+        <div class="profile-info">
+          <div class="info-row">
+            <i class="fas fa-id-card"></i>
+            <div>
+              <div class="info-label">NPM</div>
+              <div class="info-value">2313034050</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <i class="fas fa-book-open"></i>
+            <div>
+              <div class="info-label">Program Studi</div>
+              <div class="info-value">Pendidikan Geografi</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <i class="fas fa-university"></i>
+            <div>
+              <div class="info-label">Instansi</div>
+              <div class="info-value">Universitas Lampung</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <i class="fas fa-map-location-dot"></i>
+            <div>
+              <div class="info-label">Topik Proyek</div>
+              <div class="info-value">WebGIS Objek Wisata Alam Lampung Selatan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNILA + ABOUT CARD -->
+      <div class="unila-card">
+        <div class="unila-logo-wrap">
+          <img
+            src="../../assets/img/Logo_UnivLampung.png"
+            alt="Logo Universitas Lampung"
+            class="unila-logo"
+            onerror="this.style.display='none'"
+          />
+          <div class="unila-name">Universitas Lampung</div>
+          <div class="unila-sub">FKIP — Pendidikan Geografi</div>
+        </div>
+
+        <div class="about-section">
+          <h3><i class="fas fa-info-circle"></i> Tentang Proyek</h3>
+          <p>
+            Proyek ini merupakan Web GIS interaktif yang memetakan
+            <strong style="color:var(--ocean-light)">40 objek wisata alam</strong>
+            di Kabupaten Lampung Selatan, Provinsi Lampung. Menggunakan teknologi
+            Leaflet.js untuk visualisasi peta berbasis web yang informatif dan mudah diakses.
+          </p>
+        </div>
+
+        <div class="about-section">
+          <h3><i class="fas fa-code"></i> Teknologi yang Digunakan</h3>
+          <div class="tech-tags">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Leaflet.js</span>
+            <span class="tech-tag">GeoJSON</span>
+            <span class="tech-tag">OpenStreetMap</span>
+            <span class="tech-tag">VS Code</span>
+          </div>
+        </div>
+
+        <div class="about-section">
+          <h3><i class="fas fa-map"></i> Cakupan Data</h3>
+          <p>
+            Data meliputi <strong style="color:var(--ocean-light)">22 Pantai & Pulau</strong>,
+            <strong style="color:var(--ocean-light)">7 Air Terjun</strong>,
+            <strong style="color:var(--ocean-light)">4 Gunung/Bukit</strong>, serta
+            wisata sungai, sumber air panas, dan kawasan alam lainnya yang tersebar
+            di berbagai kecamatan Lampung Selatan.
+          </p>
+        </div>
+
+        <a href="webgis.html" class="btn-primary" style="justify-content:center">
+          <i class="fas fa-map-marked-alt"></i> Buka Peta WebGIS
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Back FAB -->
+  <a href="../../index.html" class="back-fab" title="Kembali ke Beranda">
+    <i class="fas fa-home"></i>
+  </a>
+
+  <script>
+    // Ensure navbar stays scrolled style
+    document.querySelector('.navbar').classList.add('scrolled');
+  </script>
+</body>
+</html>
